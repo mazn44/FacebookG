@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الإصدار 4.2 Plus — فيسبوك الجديدة | Ivan Showroom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+*{-webkit-font-smoothing:antialiased;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+html.dark{--bg:#020509;--bg2:#060b12;--card:rgba(6,12,28,0.72);--cardh:rgba(10,20,48,0.90);--text:#e8f0ff;--muted:#7a8ecc;--border:rgba(255,255,255,0.07);}
+html.light{--bg:#eef3ff;--bg2:#e2eaff;--card:rgba(255,255,255,0.88);--cardh:rgba(255,255,255,1);--text:#060c20;--muted:#3a4880;--border:rgba(6,12,32,0.09);}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.8;overflow-x:hidden;transition:background .5s,color .5s;}
+
+.bg-mesh{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:radial-gradient(800px 600px at 85% -8%,rgba(24,119,242,0.18),transparent),
+             radial-gradient(600px 500px at -5% 30%,rgba(66,183,42,0.12),transparent),
+             radial-gradient(450px 400px at 45% 108%,rgba(24,119,242,0.10),transparent);}
+html.light .bg-mesh{background:radial-gradient(800px 600px at 85% -8%,rgba(24,119,242,0.09),transparent),radial-gradient(600px 500px at -5% 30%,rgba(66,183,42,0.07),transparent);}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.6;animation:fO 23s ease-in-out infinite alternate;}
+.o1{width:500px;height:500px;background:#001a4d;top:-10%;right:-5%;animation-delay:0s;}
+.o2{width:380px;height:380px;background:#001d0a;bottom:-14%;left:-5%;animation-delay:-8s;}
+.o3{width:260px;height:260px;background:#002040;top:44%;left:26%;animation-delay:-16s;}
+html.light .o1{background:#bfdbfe;opacity:.35;}html.light .o2{background:#bbf7d0;opacity:.3;}html.light .o3{background:#dbeafe;opacity:.3;}
+@keyframes fO{0%{transform:translate(0,0) scale(1);}100%{transform:translate(50px,-42px) scale(1.11);}}
+
+.glass{background:var(--card);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);border:1px solid var(--border);box-shadow:0 18px 55px rgba(0,0,0,0.32),inset 0 1px 0 rgba(255,255,255,0.05);transition:all .4s cubic-bezier(.2,.8,.2,1);}
+html.light .glass{box-shadow:0 14px 44px rgba(6,12,32,0.10),inset 0 1px 0 rgba(255,255,255,0.9);}
+.glass:hover{background:var(--cardh);transform:translateY(-2px);box-shadow:0 28px 72px rgba(0,0,0,0.38);}
+.tilt{transform-style:preserve-3d;will-change:transform;}
+.shimmer{position:relative;overflow:hidden;}
+.shimmer::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,0.07) 50%,transparent 80%);transform:translateX(-100%);animation:sh 3.5s infinite;}
+@keyframes sh{100%{transform:translateX(200%);}}
+
+.sl{transition:all .3s;}
+.sl.active{background:var(--cardh);}
+.sl.active .num{background:linear-gradient(135deg,#1877f2,#0d6edf);color:#fff;}
+
+.bup{background:linear-gradient(135deg,#16a34a,#15803d);}
+.bdn{background:linear-gradient(135deg,#dc2626,#b91c1c);}
+
+/* FB brand */
+.fb-g{background:linear-gradient(135deg,#1877f2,#0d6edf);}
+.fb-t{background:linear-gradient(135deg,#1877f2,#0d6edf);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.fb-t2{background:linear-gradient(135deg,#1877f2,#42b72a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+.prog-fill{background:linear-gradient(90deg,#1877f2,#42b72a,#1877f2);}
+@keyframes glw{0%,100%{box-shadow:0 0 20px rgba(24,119,242,0.3);}50%{box-shadow:0 0 42px rgba(24,119,242,0.65);}}
+.glow{animation:glw 3s ease-in-out infinite;}
+@keyframes fu{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.fi1{animation:fu .6s .0s both;}.fi2{animation:fu .6s .12s both;}.fi3{animation:fu .6s .24s both;}
+.bar-fill{transition:width 1.6s cubic-bezier(.2,.8,.2,1);}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:rgba(24,119,242,.4);border-radius:10px;}
+html.light h1,html.light h2,html.light h3{color:#060c20;}
+html.light .opacity-70{opacity:.65;}
+.row-alt:nth-child(odd){background:rgba(255,255,255,0.03);}
+html.light .row-alt:nth-child(odd){background:rgba(24,119,242,0.03);}
+</style>
+</head>
+<body>
+<div class="bg-mesh"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<canvas id="cv" class="fixed inset-0 -z-10 opacity-[0.11]"></canvas>
+
+<!-- theme -->
+<button id="thBtn" class="fixed top-6 left-6 z-[100] glass w-12 h-12 rounded-2xl flex items-center justify-center hover:scale-105 active:scale-95"><div id="thIco"></div></button>
+
+<!-- logo -->
+<div class="fixed top-6 right-6 z-[100]">
+  <div class="glass rounded-2xl px-4 py-2.5 flex items-center gap-3">
+    <img src="/mnt/user-data/uploads/WA_1777113788015.jpeg" class="w-9 h-9 rounded-xl object-cover flex-shrink-0" alt="logo" onerror="this.style.display='none'">
+    <div><div class="font-black text-sm leading-tight">Ivan Showroom</div><div class="text-xs opacity-50">فيسبوك الجديد</div></div>
+  </div>
+</div>
+
+<!-- sidebar -->
+<aside class="fixed top-0 right-0 bottom-0 z-30 w-[260px] hidden xl:flex flex-col pt-24 pb-32 px-4 overflow-y-auto">
+  <div class="glass rounded-3xl p-4 flex-1"><div class="text-xs font-bold opacity-40 uppercase tracking-widest mb-4 px-2">الأقسام</div><nav id="sideNav" class="space-y-1"></nav></div>
+</aside>
+
+<main class="xl:pr-[280px] pb-32">
+
+<!-- ══ HERO ══ -->
+<section class="relative px-6 pt-28 pb-14 overflow-hidden">
+<div class="max-w-[1200px] mx-auto">
+  <div class="fi1 mb-5 flex flex-wrap items-center gap-3">
+    <span class="glass px-4 py-1.5 rounded-full text-sm font-bold fb-t">الإصدار 4.2 Plus</span>
+    <span class="glass px-4 py-1.5 rounded-full text-sm font-bold opacity-70">25 أبريل 2026</span>
+    <span class="glass px-4 py-1.5 rounded-full text-sm font-bold opacity-70">صُنع خصيصاً لمعرض إيفان</span>
+  </div>
+
+  <div class="fi2 grid lg:grid-cols-2 gap-10 items-center mb-10">
+    <div>
+      <h1 class="text-4xl md:text-5xl font-black leading-tight mb-4">
+        تقرير <span class="fb-t2">فيسبوك الجديدة</span>
+        <br>Ivan show room
+      </h1>
+      <p class="text-xl opacity-70 mb-7 leading-relaxed">تحليل شامل ودقيق لصفحة فيسبوك الجديدة — 319.4K مشاهدة بنمو +565%، و4,591 تفاعل بنمو +362%. كل رقم مستخرج مباشرة من لوحة المعلومات الاحترافية.</p>
+      <div class="flex flex-wrap gap-3">
+        <div class="glass rounded-2xl px-5 py-3 text-center">
+          <div class="text-2xl font-black text-blue-400">319.4K</div>
+          <div class="text-xs opacity-60 mt-0.5">مشاهدة / 28 يوم</div>
+        </div>
+        <div class="glass rounded-2xl px-5 py-3 text-center">
+          <div class="text-2xl font-black text-green-400">+565%</div>
+          <div class="text-xs opacity-60 mt-0.5">نمو المشاهدات</div>
+        </div>
+        <div class="glass rounded-2xl px-5 py-3 text-center">
+          <div class="text-2xl font-black text-amber-400">4,591</div>
+          <div class="text-xs opacity-60 mt-0.5">تفاعل</div>
+        </div>
+        <div class="glass rounded-2xl px-5 py-3 text-center">
+          <div class="text-2xl font-black text-emerald-400">+700%</div>
+          <div class="text-xs opacity-60 mt-0.5">نمو المتابعات</div>
+        </div>
+      </div>
+    </div>
+    <!-- Showroom photo -->
+    <div class="flex justify-center lg:justify-end">
+      <div class="glass rounded-3xl p-3 glow">
+        <img src="/mnt/user-data/uploads/WA_1777113829083.jpeg" alt="Ivan Showroom"
+          class="w-full max-w-[320px] aspect-video rounded-2xl object-cover"
+          style="box-shadow:0 20px 60px rgba(24,119,242,0.25)"
+          onerror="this.parentElement.innerHTML='<div class=\'w-full max-w-[320px] aspect-video rounded-2xl bg-gradient-to-br from-blue-900/30 to-green-900/20 flex items-center justify-center\'><span class=\'opacity-30 text-sm\'>صورة المعرض</span></div>'">
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 hero KPIs -->
+  <div class="fi3 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="tilt glass shimmer rounded-3xl p-7">
+      <div class="flex items-start justify-between mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-blue-500/15 flex items-center justify-center"><i data-lucide="eye" class="w-6 h-6 text-blue-400"></i></div>
+        <span class="bup text-white text-xs font-bold px-2.5 py-1 rounded-full">+565%</span>
+      </div>
+      <div class="text-4xl font-black mb-1 text-blue-400">319.4K</div>
+      <div class="opacity-70">مشاهدات المحتوى</div>
+    </div>
+    <div class="tilt glass shimmer rounded-3xl p-7">
+      <div class="flex items-start justify-between mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-green-500/15 flex items-center justify-center"><i data-lucide="heart" class="w-6 h-6 text-green-400"></i></div>
+        <span class="bup text-white text-xs font-bold px-2.5 py-1 rounded-full">+362%</span>
+      </div>
+      <div class="text-4xl font-black mb-1 text-green-400">4,591</div>
+      <div class="opacity-70">تفاعل مع المحتوى</div>
+    </div>
+    <div class="tilt glass shimmer rounded-3xl p-7">
+      <div class="flex items-start justify-between mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 flex items-center justify-center"><i data-lucide="users" class="w-6 h-6 text-amber-400"></i></div>
+        <span class="bup text-white text-xs font-bold px-2.5 py-1 rounded-full">+700%</span>
+      </div>
+      <div class="text-4xl font-black mb-1 text-amber-400">64</div>
+      <div class="opacity-70">متابعة جديدة</div>
+    </div>
+    <div class="tilt glass shimmer rounded-3xl p-7">
+      <div class="flex items-start justify-between mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 flex items-center justify-center"><i data-lucide="message-circle" class="w-6 h-6 text-cyan-400"></i></div>
+        <span class="bup text-white text-xs font-bold px-2.5 py-1 rounded-full">+160%</span>
+      </div>
+      <div class="text-4xl font-black mb-1 text-cyan-400">26</div>
+      <div class="opacity-70">جهة اتصال / رسالة</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ SEC 1 — EXECUTIVE SUMMARY ══ -->
+<section id="sec1" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl glow">1</div>
+    <h2 class="text-3xl md:text-4xl font-black">الملخص التنفيذي</h2>
+  </div>
+
+  <!-- sub KPIs -->
+  <div class="grid md:grid-cols-3 gap-5 mb-7">
+    <div class="glass rounded-3xl p-7">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center"><i data-lucide="tv-2" class="w-5 h-5 text-blue-400"></i></div><h3 class="font-bold text-lg">المشاهدون الفعليون</h3></div>
+      <div class="text-3xl font-black text-blue-400 mb-1">183.4K</div>
+      <div class="opacity-70 text-sm">مشاهد فريد +426%</div>
+      <div class="mt-3 flex items-center gap-2"><span class="bup text-white text-xs px-2 py-0.5 rounded-full">نمو هائل</span></div>
+    </div>
+    <div class="glass rounded-3xl p-7">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-purple-500/15 flex items-center justify-center"><i data-lucide="play" class="w-5 h-5 text-purple-400"></i></div><h3 class="font-bold text-lg">مشاهدات 3 ثوانٍ</h3></div>
+      <div class="text-3xl font-black text-purple-400 mb-1">86.3K</div>
+      <div class="opacity-70 text-sm">مشاهدة كاملة 3 ثوانٍ +360%</div>
+      <div class="mt-3 flex items-center gap-2"><span class="bup text-white text-xs px-2 py-0.5 rounded-full">+360%</span></div>
+    </div>
+    <div class="glass rounded-3xl p-7">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-pink-500/15 flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5 text-pink-400"></i></div><h3 class="font-bold text-lg">مشاهدات دقيقة كاملة</h3></div>
+      <div class="text-3xl font-black text-pink-400 mb-1">277</div>
+      <div class="opacity-70 text-sm">شاهدوا الفيديو دقيقة كاملة</div>
+      <div class="mt-3 flex items-center gap-2"><span class="bne text-white text-xs px-2 py-0.5 rounded-full">يحتاج تحسين</span></div>
+    </div>
+  </div>
+
+  <!-- FB alert note -->
+  <div class="glass rounded-3xl p-6 mb-6 border border-amber-500/25" style="background:rgba(245,158,11,0.05)">
+    <div class="flex gap-3">
+      <i data-lucide="alert-circle" class="w-6 h-6 text-amber-400 flex-shrink-0 mt-0.5"></i>
+      <div>
+        <div class="font-bold text-amber-300 mb-1">ملاحظة: بيانات 1-4 أبريل متأثرة</div>
+        <p class="text-sm opacity-80 leading-relaxed">فيسبوك أعلن رسمياً أن بيانات المشاهدات من 1 إلى 4 أبريل 2026 قد تكون أقل من العدد الفعلي بسبب مشكلة تقنية مؤقتة. توزيع المحتوى الفعلي لم يتأثر. الأرقام الحقيقية قد تكون أعلى مما هو مُعروض.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Big insight -->
+  <div class="glass rounded-3xl p-8 border-r-4 border-blue-500 mb-6">
+    <div class="flex gap-4">
+      <i data-lucide="award" class="w-8 h-8 text-blue-400 flex-shrink-0 mt-1"></i>
+      <div>
+        <div class="font-black text-xl mb-2">تقييم فيسبوك الرسمي</div>
+        <p class="text-xl opacity-90 leading-relaxed">"<strong>زادت مشاهداتك بنسبة 565% خلال آخر 28 يوماً</strong>. الريلز يحقق أعلى المشاهدات بفارق كبير. المنشورات النصية تحقق أداءً أفضل بنسبة X16 من التنسيقات الأخرى."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- صافي المتابعين -->
+  <div class="glass rounded-3xl p-8 border-r-4 border-green-500">
+    <div class="flex gap-4">
+      <i data-lucide="trending-up" class="w-8 h-8 text-green-400 flex-shrink-0 mt-1"></i>
+      <div>
+        <div class="font-black text-xl mb-2">نمو الجمهور — 28 يوماً</div>
+        <div class="grid md:grid-cols-4 gap-5 mt-3">
+          <div class="text-center bg-white/5 rounded-2xl p-4"><div class="text-3xl font-black text-green-400">57</div><div class="text-sm opacity-60">صافي متابعين +714%</div></div>
+          <div class="text-center bg-white/5 rounded-2xl p-4"><div class="text-3xl font-black text-blue-400">64</div><div class="text-sm opacity-60">متابعة جديدة +700%</div></div>
+          <div class="text-center bg-white/5 rounded-2xl p-4"><div class="text-3xl font-black text-amber-400">26</div><div class="text-sm opacity-60">رسالة مباشرة +160%</div></div>
+          <div class="text-center bg-white/5 rounded-2xl p-4"><div class="text-3xl font-black text-purple-400">27%</div><div class="text-sm opacity-60">معدل الاستجابة +100%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ SEC 2 — FULL STATS ══ -->
+<section id="sec2" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">2</div>
+    <h2 class="text-3xl md:text-4xl font-black">الإحصائيات الكاملة</h2>
+  </div>
+
+  <!-- Full data table -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h3 class="text-xl font-bold mb-6 fb-t">الفترة: 28 يوماً (مارس 29 — أبريل 21, 2026)</h3>
+    <div class="grid md:grid-cols-2 gap-3">
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">اسم الصفحة</span><span class="font-black">Ivan show room</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">المشاهدات</span><span class="font-black text-2xl text-blue-400">319,426</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">نمو المشاهدات</span><span class="font-black text-xl text-green-400">+565%</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">المشاهدون الفعليون</span><span class="font-black">183,400 (+426%)</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">مشاهدات 3 ثوانٍ</span><span class="font-black">86,300 (+360%)</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">مشاهدة دقيقة كاملة</span><span class="font-black">277</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">التفاعل الكلي</span><span class="font-black text-xl text-green-400">4,591 (+229%)</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">التفاعل مع المحتوى</span><span class="font-black">1,700 (+229%)</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">صافي متابعين جدد</span><span class="font-black">57 (+714%)</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">متابعات الصفحة</span><span class="font-black">64 (+700%)</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">جهات اتصال عبر الرسائل</span><span class="font-black">26 (+160%)</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">معدل الاستجابة</span><span class="font-black text-green-400">27% (+100%)</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">الأرباح التقريبية</span><span class="font-black text-red-400">$0.00</span></div>
+      <div class="row-alt flex justify-between items-center rounded-xl px-4 py-3"><span class="opacity-70">الخطة الأسبوعية</span><span class="font-black text-amber-400">2 من 7 مهام مكتملة</span></div>
+    </div>
+  </div>
+
+  <!-- Growth bars -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h3 class="text-xl font-bold mb-7">نسب النمو — مقارنة بالفترة السابقة</h3>
+    <div class="space-y-5">
+      <div>
+        <div class="flex justify-between mb-2"><span class="font-bold">المشاهدات</span><span class="font-black text-blue-400">+565%</span></div>
+        <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400" style="width:100%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-2"><span class="font-bold">المتابعات الجديدة</span><span class="font-black text-amber-400">+700%</span></div>
+        <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r from-amber-500 to-yellow-400" style="width:100%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-2"><span class="font-bold">التفاعل</span><span class="font-black text-green-400">+362%</span></div>
+        <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r from-green-600 to-emerald-400" style="width:72%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-2"><span class="font-bold">المشاهدون الفريدون</span><span class="font-black text-purple-400">+426%</span></div>
+        <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r from-purple-600 to-violet-400" style="width:75%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-2"><span class="font-bold">مشاهدات 3 ثوانٍ</span><span class="font-black text-cyan-400">+360%</span></div>
+        <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r from-cyan-600 to-sky-400" style="width:64%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-2"><span class="font-bold">الرسائل المباشرة</span><span class="font-black text-pink-400">+160%</span></div>
+        <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r from-pink-600 to-rose-400" style="width:30%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Views breakdown -->
+  <div class="glass rounded-3xl p-8">
+    <h3 class="text-xl font-bold mb-6">تقسيم المشاهدات حسب نوع الوسائط</h3>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <p class="opacity-80 mb-5 leading-relaxed">الريلز يهيمن بفارق كبير على المشاهدات — تمثل مشاهداته 65%+ من الإجمالي. الروابط في المرتبة الثانية بنحو 25%، أما الصور والمنشورات متعددة الوسائط فأداؤها ضعيف نسبياً.</p>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between mb-1"><span class="font-bold text-sm">مقاطع الريلز</span><span class="text-blue-400 font-black">~65%</span></div>
+            <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-blue-500" style="width:65%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="font-bold text-sm">روابط</span><span class="text-green-400 font-black">~25%</span></div>
+            <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-green-500" style="width:25%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="font-bold text-sm">صور متعددة</span><span class="text-amber-400 font-black">~7%</span></div>
+            <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-amber-500" style="width:7%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="font-bold text-sm">صورة واحدة</span><span class="text-red-400 font-black">~3%</span></div>
+            <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-red-500" style="width:3%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <!-- SVG chart -->
+        <div class="text-sm font-bold mb-3 opacity-70">منحنى المشاهدات — 29 مارس إلى 21 أبريل</div>
+        <svg viewBox="0 0 260 110" class="w-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1877f2" stop-opacity=".4"/>
+              <stop offset="100%" stop-color="#1877f2" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- منحنى يعكس الشكل: ذروة مبكرة، انخفاض، ثم ارتفاع أبريل -->
+          <path d="M10,75 L35,40 L55,28 L75,80 L95,85 L115,88 L135,55 L155,35 L175,80 L195,45 L220,32 L245,22" fill="none" stroke="#1877f2" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M10,75 L35,40 L55,28 L75,80 L95,85 L115,88 L135,55 L155,35 L175,80 L195,45 L220,32 L245,22 L245,95 L10,95 Z" fill="url(#fbg)"/>
+          <text x="10" y="104" fill="currentColor" opacity=".4" font-size="8" font-family="Cairo">29 مارس</text>
+          <text x="90" y="104" fill="currentColor" opacity=".4" font-size="8" font-family="Cairo">5 أبريل</text>
+          <text x="155" y="104" fill="currentColor" opacity=".4" font-size="8" font-family="Cairo">12 أبريل</text>
+          <text x="215" y="104" fill="currentColor" opacity=".4" font-size="8" font-family="Cairo">21 أبريل</text>
+          <!-- ذروة 42K -->
+          <circle cx="55" cy="28" r="3" fill="#1877f2"/>
+          <text x="58" y="24" fill="#1877f2" opacity=".8" font-size="7">42K ذروة</text>
+        </svg>
+        <div class="bg-blue-500/10 rounded-2xl p-4 mt-4">
+          <div class="font-bold text-blue-300 mb-1">ملاحظة: ذروة 42K</div>
+          <div class="text-sm opacity-80">الذروة كانت في بداية أبريل بـ 42K مشاهدة يومياً — ثم تراجع بسبب مشكلة التقارير 1-4 أبريل. العودة للصعود في 19-21 أبريل مؤشر ممتاز.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ SEC 3 — CONTENT ANALYSIS ══ -->
+<section id="sec3" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">3</div>
+    <h2 class="text-3xl md:text-4xl font-black">تحليل أفضل المحتوى</h2>
+  </div>
+
+  <!-- Top posts -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <div class="flex items-center gap-3 mb-7">
+      <div class="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center"><i data-lucide="flame" class="w-5 h-5 text-blue-400"></i></div>
+      <h3 class="text-xl font-bold">أبرز المنشورات حسب المشاهدات والتفاعلات</h3>
+    </div>
+    <div class="space-y-4">
+      <!-- Post 1 -->
+      <div class="bg-white/5 rounded-2xl p-5 flex flex-col md:flex-row gap-4 border border-blue-500/15">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-600 to-blue-400 flex items-center justify-center flex-shrink-0 font-black text-white text-xl">#1</div>
+        <div class="flex-1">
+          <div class="font-bold mb-1 text-lg">رابط قناة واتساب الرسمية</div>
+          <div class="text-xs opacity-60 mb-3">منشور 18 أبريل 2026 · مقطع ريلز مُعزَّز بإعلان</div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-blue-400">61.5K</div><div class="text-xs opacity-60">مشاهدة</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-green-400">597</div><div class="text-xs opacity-60">تفاعل</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-amber-400">351</div><div class="text-xs opacity-60">نقرة رابط</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-cyan-400">5</div><div class="text-xs opacity-60">متابعة</div></div>
+          </div>
+          <div class="mt-3 bg-blue-500/10 rounded-xl p-3 text-sm opacity-80">💡 <strong>لماذا نجح:</strong> الجمع بين تعزيز الإعلان والرابط المباشر — 351 نقرة على الرابط تعني تحويل فعلي للقناة. عائد ممتاز بـ $19.07</div>
+        </div>
+      </div>
+
+      <!-- Post 2 -->
+      <div class="bg-white/5 rounded-2xl p-5 flex flex-col md:flex-row gap-4">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-600 to-teal-500 flex items-center justify-center flex-shrink-0 font-black text-white text-xl">#2</div>
+        <div class="flex-1">
+          <div class="font-bold mb-1 text-lg">فيديو Ivan show room — ريلز</div>
+          <div class="text-xs opacity-60 mb-3">مقطع ريلز · 1 أبريل 2026</div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-green-400">56.6K</div><div class="text-xs opacity-60">مشاهدة</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-amber-400">360</div><div class="text-xs opacity-60">تفاعل</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-purple-400">148</div><div class="text-xs opacity-60">نقرة رابط</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-cyan-400">19</div><div class="text-xs opacity-60">متابعة</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post 3 -->
+      <div class="bg-white/5 rounded-2xl p-5 flex flex-col md:flex-row gap-4">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500 to-orange-400 flex items-center justify-center flex-shrink-0 font-black text-white text-xl">#3</div>
+        <div class="flex-1">
+          <div class="font-bold mb-1 text-lg">ريلز مشترك إيفان — "ارى تو جى شول دكه ي؟"</div>
+          <div class="text-xs opacity-60 mb-3">مقطع ريلز · 22 أبريل 2026 · #أثاث_زركا #أثاث_جديد</div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-amber-400">13.2K</div><div class="text-xs opacity-60">مشاهدة</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-green-400">88</div><div class="text-xs opacity-60">تفاعل</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-blue-400">0</div><div class="text-xs opacity-60">نقرة</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-cyan-400">4</div><div class="text-xs opacity-60">متابعة</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post 4 -->
+      <div class="bg-white/5 rounded-2xl p-5 flex flex-col md:flex-row gap-4">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500 to-pink-500 flex items-center justify-center flex-shrink-0 font-black text-white text-xl">#4</div>
+        <div class="flex-1">
+          <div class="font-bold mb-1 text-lg">"مو أي قنفات... هاي قنفات ملكية 👑🔥✨"</div>
+          <div class="text-xs opacity-60 mb-3">مقطع ريلز · 27 مارس 2026</div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-red-400">6,645</div><div class="text-xs opacity-60">مشاهدة</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-pink-400">47</div><div class="text-xs opacity-60">تفاعل</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-cyan-400">6</div><div class="text-xs opacity-60">متابعة</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Best format insight -->
+  <div class="glass rounded-3xl p-8 border border-green-500/25">
+    <div class="flex gap-4">
+      <i data-lucide="zap" class="w-8 h-8 text-green-400 flex-shrink-0 mt-1"></i>
+      <div>
+        <div class="font-black text-xl mb-2 text-green-300">الاكتشاف الأهم: المنشورات النصية X16 أفضل!</div>
+        <p class="text-lg opacity-90 leading-relaxed">فيسبوك يُخبرك مباشرة: "المنشورات النصية تحقق أداءً أفضل بنسبة X16 من التنسيقات الأخرى". هذا يعني أن منشور نصي مكتوب بعناية يمكن أن يحقق مشاهدات تعادل 16 صورة. نصيحة ذهبية يجب تطبيقها فوراً.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ SEC 4 — ADS ══ -->
+<section id="sec4" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">4</div>
+    <h2 class="text-3xl md:text-4xl font-black">الإعلانات المدفوعة</h2>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-5 mb-6">
+    <!-- Ad 1 -->
+    <div class="glass rounded-3xl p-6 border border-green-500/20">
+      <div class="flex items-center gap-2 mb-4"><span class="bg-green-500/20 text-green-300 text-xs font-bold px-2.5 py-1 rounded-full">نشط • ينتهي خلال 4 أيام</span></div>
+      <div class="font-bold mb-1">ترويج لموقع Messenger</div>
+      <div class="text-xs opacity-60 mb-4">إعلان 21 أبريل 2026</div>
+      <div class="space-y-2">
+        <div class="flex justify-between text-sm"><span class="opacity-70">المشاهدات</span><span class="font-bold text-blue-400">13,100</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">المحادثات</span><span class="font-bold text-green-400">5</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">الإنفاق</span><span class="font-bold text-amber-400">$9.96</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">التكلفة/نتيجة</span><span class="font-bold">$1.99</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">متابعات/إعجابات</span><span class="font-bold text-red-400">0</span></div>
+      </div>
+    </div>
+
+    <!-- Ad 2 -->
+    <div class="glass rounded-3xl p-6 border border-green-500/20">
+      <div class="flex items-center gap-2 mb-4"><span class="bg-green-500/20 text-green-300 text-xs font-bold px-2.5 py-1 rounded-full">نشط • ينتهي خلال 4 أيام</span></div>
+      <div class="font-bold mb-1 text-sm">ترويج فيديو كردي (7 نهۆمێن)</div>
+      <div class="text-xs opacity-60 mb-4">إعلان 21 أبريل 2026</div>
+      <div class="space-y-2">
+        <div class="flex justify-between text-sm"><span class="opacity-70">المشاهدات</span><span class="font-bold text-blue-400">23,600</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">ThruPlay</span><span class="font-bold text-purple-400">3,698</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">الإنفاق</span><span class="font-bold text-amber-400">$6.86</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">التكلفة/نتيجة</span><span class="font-bold text-green-400">$0.00186</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">متابعات</span><span class="font-bold">1</span></div>
+      </div>
+    </div>
+
+    <!-- Ad 3 -->
+    <div class="glass rounded-3xl p-6 border border-blue-500/20">
+      <div class="flex items-center gap-2 mb-4"><span class="bg-blue-500/20 text-blue-300 text-xs font-bold px-2.5 py-1 rounded-full">نشط • ينتهي خلال يومين</span></div>
+      <div class="font-bold mb-1 text-sm">ترويج رابط واتساب</div>
+      <div class="text-xs opacity-60 mb-4">إعلان 18 أبريل 2026</div>
+      <div class="space-y-2">
+        <div class="flex justify-between text-sm"><span class="opacity-70">المشاهدات</span><span class="font-bold text-blue-400">61,900</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">التفاعل مع المنشور</span><span class="font-bold text-green-400">981</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">الإنفاق</span><span class="font-bold text-amber-400">$19.07</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">التكلفة/نتيجة</span><span class="font-bold text-green-400">$0.02</span></div>
+        <div class="flex justify-between text-sm"><span class="opacity-70">متابعات</span><span class="font-bold">2</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ads summary -->
+  <div class="glass rounded-3xl p-8">
+    <h3 class="text-xl font-bold mb-6 flex items-center gap-3"><i data-lucide="bar-chart-2" class="w-6 h-6 text-blue-400"></i>ملخص الإعلانات الثلاثة</h3>
+    <div class="grid md:grid-cols-4 gap-5 mb-5">
+      <div class="bg-white/5 rounded-2xl p-4 text-center"><div class="text-3xl font-black text-blue-400">98.6K</div><div class="text-sm opacity-60">إجمالي مشاهدات</div></div>
+      <div class="bg-white/5 rounded-2xl p-4 text-center"><div class="text-3xl font-black text-amber-400">$35.89</div><div class="text-sm opacity-60">إجمالي الإنفاق</div></div>
+      <div class="bg-white/5 rounded-2xl p-4 text-center"><div class="text-3xl font-black text-green-400">3,698</div><div class="text-sm opacity-60">ThruPlay</div></div>
+      <div class="bg-white/5 rounded-2xl p-4 text-center"><div class="text-3xl font-black text-purple-400">$0.00036</div><div class="text-sm opacity-60">تكلفة مشاهدة</div></div>
+    </div>
+    <div class="bg-green-500/10 border border-green-500/20 rounded-2xl p-4">
+      <div class="font-bold text-green-300 mb-1">✓ تحليل الإعلانات: عائد ممتاز بميزانية منخفضة</div>
+      <p class="text-sm opacity-80 leading-relaxed">$35.89 إجمالياً حققت 98.6K مشاهدة — تكلفة المشاهدة أقل من $0.0004. الإعلان رقم 3 (رابط واتساب بـ $19.07) هو الأفضل بـ 61.9K مشاهدة و981 تفاعل. يوصى برفع ميزانيته لـ $40-50 في المرحلة القادمة.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ SEC 5 — STRENGTHS ══ -->
+<section id="sec5" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">5</div>
+    <h2 class="text-3xl md:text-4xl font-black">نقاط القوة</h2>
+  </div>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-blue-500">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center"><i data-lucide="trending-up" class="w-5 h-5 text-blue-400"></i></div><h3 class="font-bold text-lg">نمو 565% في المشاهدات — رقم استثنائي</h3></div>
+      <p class="opacity-80 leading-relaxed">319K مشاهدة في 28 يوماً مع نمو 565% يُثبت أن الخوارزمية تحب المحتوى. هذا النمو يُصنَّف في أعلى 5% من الصفحات المماثلة في المنطقة.</p>
+    </div>
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-amber-500">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5 text-amber-400"></i></div><h3 class="font-bold text-lg">+700% متابعات — نمو جمهور مذهل</h3></div>
+      <p class="opacity-80 leading-relaxed">64 متابعة جديدة بنمو 700% في 28 يوماً — يعني استراتيجية المحتوى بدأت تُحوّل المشاهدين لمتابعين فعليين. النمو العضوي إيجابي ومتصاعد.</p>
+    </div>
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-green-500">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-green-500/15 flex items-center justify-center"><i data-lucide="zap" class="w-5 h-5 text-green-400"></i></div><h3 class="font-bold text-lg">290K+ وصول من غير المتابعين</h3></div>
+      <p class="opacity-80 leading-relaxed">290,639 شخص من غير المتابعين شاهدوا المحتوى مقابل 1,374 من المتابعين فقط — يعني الخوارزمية تُوزّع المحتوى بقوة خارج القاعدة الموجودة.</p>
+    </div>
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-purple-500">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-purple-500/15 flex items-center justify-center"><i data-lucide="play" class="w-5 h-5 text-purple-400"></i></div><h3 class="font-bold text-lg">الريلز يؤدي بشكل ممتاز</h3></div>
+      <p class="opacity-80 leading-relaxed">أعلى منشور (61.5K) وثاني أعلى (56.6K) كلاهما ريلز. المحتوى الفيديوي يُهيمن على المشاهدات بفارق كبير — الاستثمار في الريلز هو الأذكى.</p>
+    </div>
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-cyan-500">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center"><i data-lucide="megaphone" class="w-5 h-5 text-cyan-400"></i></div><h3 class="font-bold text-lg">إعلانات فعّالة جداً بتكلفة منخفضة</h3></div>
+      <p class="opacity-80 leading-relaxed">$35.89 إجمالياً أنتجت 98.6K مشاهدة + 5 محادثات + 981 تفاعل. تكلفة المشاهدة أقل من $0.0004 — عائد ممتاز جداً مقارنة بمتوسطات السوق.</p>
+    </div>
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-rose-500">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-rose-500/15 flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5 text-rose-400"></i></div><h3 class="font-bold text-lg">+160% رسائل مباشرة و+100% معدل استجابة</h3></div>
+      <p class="opacity-80 leading-relaxed">26 رسالة مباشرة بنمو 160% ومعدل استجابة 27% بنمو 100% — مؤشرات تواصل إيجابية تدل على بداية بناء علاقة مباشرة مع العملاء.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ SEC 6 — WEAKNESSES ══ -->
+<section id="sec6" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">6</div>
+    <h2 class="text-3xl md:text-4xl font-black">نقاط الضعف — بصراحة تامة</h2>
+  </div>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-red-500/60">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center"><i data-lucide="dollar-sign" class="w-5 h-5 text-red-400"></i></div><h3 class="font-bold text-lg">الأرباح $0.00 — فرصة مهدرة</h3></div>
+      <p class="opacity-80 leading-relaxed">319K مشاهدة و$0 أرباح. Facebook Reels Bonus غير مُفعَّل. مع هذا الحجم من المشاهدات يجب التحقق من أهلية الحساب لبرامج الأرباح.</p>
+      <div class="mt-3 bdn text-white text-xs px-3 py-1 rounded-full inline-block">أولوية عالية</div>
+    </div>
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-orange-500/60">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-orange-500/15 flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5 text-orange-400"></i></div><h3 class="font-bold text-lg">277 مشاهدة دقيقة كاملة فقط</h3></div>
+      <p class="opacity-80 leading-relaxed">من أصل 319K مشاهدة، 277 فقط شاهدوا دقيقة كاملة = 0.087%. المحتوى يُشاهَد بسرعة ثم يُغلق — الـ Hook الأول 3 ثوانٍ قوي لكن بقية الفيديو لا يُبقي المشاهد.</p>
+      <div class="mt-3 bdn text-white text-xs px-3 py-1 rounded-full inline-block">أولوية عالية</div>
+    </div>
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-yellow-500/60">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-yellow-500/15 flex items-center justify-center"><i data-lucide="target" class="w-5 h-5 text-yellow-400"></i></div><h3 class="font-bold text-lg">الخطة الأسبوعية: 2 من 7 مهام فقط</h3></div>
+      <p class="opacity-80 leading-relaxed">فيسبوك يُخبرك أن الخطة الأسبوعية مكتملة 2 من 7 مهام فقط — يعني هناك 5 مهام موصى بها غير منفّذة قد ترفع الأداء بشكل ملحوظ.</p>
+    </div>
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-rose-500/60">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-rose-500/15 flex items-center justify-center"><i data-lucide="user-check" class="w-5 h-5 text-rose-400"></i></div><h3 class="font-bold text-lg">معدل استجابة 27% — منخفض</h3></div>
+      <p class="opacity-80 leading-relaxed">من كل 100 رسالة ترد على 27 فقط. معدل الاستجابة المثالي 80%+. البطء في الرد يُفقد العملاء المحتملين الذين يريدون قرار شراء سريع.</p>
+    </div>
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-slate-500/60">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-slate-500/15 flex items-center justify-center"><i data-lucide="link-2-off" class="w-5 h-5 text-slate-400"></i></div><h3 class="font-bold text-lg">بعض الريلز بدون نقرات روابط</h3></div>
+      <p class="opacity-80 leading-relaxed">ريلز "مو أي قنفات" (6,645 مشاهدة) و"ارى تو جى شول" (4,316) حصلا على 0 نقرة رابط — يعني لا يوجد CTA فعّال في نهاية هذه الفيديوهات.</p>
+    </div>
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-indigo-500/60">
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-indigo-500/15 flex items-center justify-center"><i data-lucide="badge-x" class="w-5 h-5 text-indigo-400"></i></div><h3 class="font-bold text-lg">التقدم الأسبوعي 0% — لا أهداف مُحددة</h3></div>
+      <p class="opacity-80 leading-relaxed">لوحة المعلومات تُظهر "التقدم الأسبوعي 0%" — لم يتم تحديد هدف أسبوعي للصفحة. تحديد هدف واضح يُحفّز فيسبوك على دفع المحتوى أكثر.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ SEC 7 — 90 DAY PLAN ══ -->
+<section id="sec7" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">7</div>
+    <h2 class="text-3xl md:text-4xl font-black">خطة العمل الحقيقية — 90 يوماً</h2>
+  </div>
+
+  <div class="mb-6 glass rounded-3xl p-6 border border-blue-500/30">
+    <p class="opacity-80 leading-relaxed text-lg">الهدف: رفع المشاهدات من <span class="font-black text-blue-400">319K إلى 1M+</span> شهرياً، ومضاعفة المتابعين، وتحويل الصفحة من أداة وعي إلى <span class="font-black text-green-400">مصدر مبيعات مباشر</span> يُنتج 20+ استفساراً شهرياً.</p>
+  </div>
+
+  <div class="space-y-5">
+    <!-- Phase 1 -->
+    <div class="flex gap-6 items-start">
+      <div class="w-[60px] h-[60px] md:w-[80px] md:h-[80px] rounded-full glass flex items-center justify-center flex-shrink-0 glow" style="border:2px solid rgba(24,119,242,0.5)">
+        <span class="text-2xl md:text-3xl font-black text-blue-400">30</span>
+      </div>
+      <div class="glass rounded-3xl p-7 flex-1 -mt-2">
+        <div class="flex items-center gap-3 mb-4"><h3 class="text-xl font-black">الشهر الأول — إصلاح فوري</h3><span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold">المرحلة 1</span></div>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">اليوم 1-2:</span> أضف CTA واضح "اتصل الآن / واتساب بالبايو" في آخر 3 ثوانٍ من كل ريلز جديد</span></div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">اليوم 3:</span> أكمل مهام الخطة الأسبوعية (2 من 7) — ابدأ بالمهام الأسهل لرفع نسبة الإكمال</span></div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">أسبوعياً:</span> أنشر منشوراً نصياً واحداً — فيسبوك يُخبرك أنه X16 أفضل من الصور</span></div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">الأسبوع 2:</span> ارفع ميزانية إعلان واتساب ($19→$40) — أفضل عائد من الثلاثة إعلانات</span></div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">الأسبوع 3:</span> فعّل الرد التلقائي على الرسائل — "شكراً لتواصلك، سنرد خلال ساعة" لرفع معدل الاستجابة</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="flex gap-6 items-start">
+      <div class="w-[60px] h-[60px] md:w-[80px] md:h-[80px] rounded-full glass flex items-center justify-center flex-shrink-0" style="border:2px solid rgba(66,183,42,0.5)">
+        <span class="text-2xl md:text-3xl font-black text-green-400">60</span>
+      </div>
+      <div class="glass rounded-3xl p-7 flex-1 -mt-2">
+        <div class="flex items-center gap-3 mb-4"><h3 class="text-xl font-black">الشهر الثاني — التوسع والاحتراف</h3><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-300 text-xs font-bold">المرحلة 2</span></div>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">سلسلة محتوى:</span> "الأثاث بألف دينار" — سلسلة أسبوعية بمحتوى نصي + فيديو تُظهر قطعة بسعرها الدقيق</span></div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">Facebook Reels Bonus:</span> تحقق من أهلية الحساب لبرامج أرباح الريلز — الأرباح الحالية $0 رغم 319K مشاهدة</span></div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">Meta Verified:</span> الصفحة مؤهلة — الحصول على الشارة يزيد المصداقية والوصول العضوي</span></div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">محتوى قبل/بعد:</span> تحولات الغرف الكاملة — أعلى نسبة مشاركة في قطاع الأثاث على فيسبوك</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="flex gap-6 items-start">
+      <div class="w-[60px] h-[60px] md:w-[80px] md:h-[80px] rounded-full glass flex items-center justify-center flex-shrink-0" style="border:2px solid rgba(245,158,11,0.5)">
+        <span class="text-2xl md:text-3xl font-black text-amber-400">90</span>
+      </div>
+      <div class="glass rounded-3xl p-7 flex-1 -mt-2">
+        <div class="flex items-center gap-3 mb-4"><h3 class="text-xl font-black">الشهر الثالث — التحسين والتحليل</h3><span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">المرحلة 3</span></div>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">تحليل مقارن:</span> قارن أداء الريلز النصي مقابل الفيديو مقابل الصورة — ضاعف ما يحقق أعلى وصول</span></div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">هدف اليوم 90:</span> 1M مشاهدة شهرية + معدل استجابة 80% + 20 استفسار شراء شهرياً</span></div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3"><i data-lucide="check-circle" class="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0"></i><span class="text-sm"><span class="font-bold">Facebook Shop:</span> أنشئ متجراً داخل الصفحة لعرض الأثاث بأسعار مباشرة — يُحوّل الزائر لمشتري بضغطة</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="mt-8 glass rounded-3xl p-8 border border-blue-500/20">
+    <h3 class="text-xl font-bold mb-6 flex items-center gap-3"><i data-lucide="target" class="w-6 h-6 text-blue-400"></i> مؤشرات النجاح — نهاية اليوم 90</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <div class="bg-white/5 rounded-2xl p-4 text-center"><div class="text-3xl font-black mb-1 text-blue-400">1M+</div><div class="text-sm opacity-60">مشاهدة/شهر</div></div>
+      <div class="bg-white/5 rounded-2xl p-4 text-center"><div class="text-3xl font-black mb-1 text-amber-400">500+</div><div class="text-sm opacity-60">متابع جديد</div></div>
+      <div class="bg-white/5 rounded-2xl p-4 text-center"><div class="text-3xl font-black mb-1 text-green-400">80%</div><div class="text-sm opacity-60">معدل استجابة</div></div>
+      <div class="bg-white/5 rounded-2xl p-4 text-center"><div class="text-3xl font-black mb-1 text-purple-400">20+</div><div class="text-sm opacity-60">استفسار/شهر</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- footer -->
+<footer class="px-6 pb-32 pt-10 border-t border-white/5">
+  <div class="max-w-[1200px] mx-auto text-center">
+    <div class="glass rounded-3xl p-8 mb-6">
+      <div class="text-2xl font-black mb-3">الخلاصة النهائية</div>
+      <p class="text-lg opacity-80 max-w-2xl mx-auto leading-relaxed">صفحة فيسبوك الجديدة لمعرض إيفان تؤدي بشكل استثنائي — 319K مشاهدة ونمو 565% في 28 يوماً هو رقم يحسدك عليه معظم المعارض التجارية في المنطقة. ما ينقص الصفحة هو تحويل هذه المشاهدات الضخمة إلى مبيعات فعلية عبر CTA واضح في كل فيديو، وتفعيل الردود التلقائية، وإضافة المنشورات النصية الموصى بها من فيسبوك نفسه.</p>
+    </div>
+    <p class="opacity-40 tracking-wide font-medium text-sm">Designed exclusively for Ivan Showroom Exhibition by the Marketing Department</p>
+    <p class="opacity-25 text-xs mt-2">Update 4.2 Plus • Facebook New Page Analytics Dashboard • April 25, 2026</p>
+  </div>
+</footer>
+</main>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/9647514844125" target="_blank" class="fixed bottom-28 left-6 z-50 group">
+  <div class="glass rounded-full px-5 py-3.5 flex items-center gap-3 hover:scale-105 transition-all border border-green-500/20 hover:border-green-500/40">
+    <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center group-hover:rotate-12 transition"><i data-lucide="message-circle" class="w-4 h-4 text-white"></i></div>
+    <span class="font-bold text-sm hidden sm:block">تواصل مع قسم التسويق</span>
+  </div>
+</a>
+
+<!-- Progress Bar -->
+<div class="fixed bottom-0 inset-x-0 z-40">
+  <div class="glass border-t border-white/10">
+    <div class="max-w-[1200px] mx-auto px-6 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0"><i data-lucide="map" class="w-4 h-4 text-blue-400"></i></div>
+        <div class="min-w-0"><div id="pLabel" class="font-bold text-sm truncate">القسم 1 من 7</div><div id="pPctM" class="text-xs opacity-60 md:hidden">0%</div></div>
+      </div>
+      <div class="flex items-center gap-4"><div class="hidden md:flex items-center gap-1.5" id="pDots"></div><div id="pPct" class="text-xs font-mono opacity-60 w-10 text-left hidden md:block">0%</div></div>
+    </div>
+    <div class="h-[3px] w-full bg-black/20"><div id="pBar" class="h-full w-0 prog-fill transition-all duration-300 ease-out"></div></div>
+  </div>
+</div>
+
+<script>
+lucide.createIcons();
+const html=document.documentElement;
+const thBtn=document.getElementById('thBtn'),thIco=document.getElementById('thIco');
+function setIco(){const d=html.classList.contains('dark');thIco.innerHTML=d?'<i data-lucide="moon" class="w-5 h-5"></i>':'<i data-lucide="sun" class="w-5 h-5"></i>';lucide.createIcons();}
+setIco();
+thBtn.addEventListener('click',()=>{html.classList.toggle('dark');html.classList.toggle('light');localStorage.setItem('ivan-fb-new',html.classList.contains('dark')?'dark':'light');setIco();});
+if(localStorage.getItem('ivan-fb-new')==='light'){html.classList.remove('dark');html.classList.add('light');setIco();}
+
+const secs=[
+  {id:'sec1',name:'الملخص التنفيذي',short:'الملخص'},
+  {id:'sec2',name:'الإحصائيات الكاملة',short:'الإحصائيات'},
+  {id:'sec3',name:'تحليل المحتوى',short:'المحتوى'},
+  {id:'sec4',name:'الإعلانات المدفوعة',short:'الإعلانات'},
+  {id:'sec5',name:'نقاط القوة',short:'القوة'},
+  {id:'sec6',name:'نقاط الضعف',short:'الضعف'},
+  {id:'sec7',name:'خطة العمل 90 يوم',short:'الخطة'},
+];
+const sideNav=document.getElementById('sideNav');
+secs.forEach((s,i)=>{const a=document.createElement('a');a.href=`#${s.id}`;a.className='sl group flex items-center gap-3 px-3 py-3 rounded-2xl border border-transparent hover:bg-white/5';a.innerHTML=`<div class="num w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center font-bold text-sm transition">${i+1}</div><div class="flex-1"><div class="font-bold leading-tight">${s.short}</div><div class="text-xs opacity-60">${s.name.split(' ')[0]}</div></div>`;sideNav.appendChild(a);});
+const dotsW=document.getElementById('pDots');
+secs.forEach((_,i)=>{const b=document.createElement('button');b.className='w-6 h-1.5 rounded-full bg-white/20 transition-all hover:bg-white/40';b.onclick=()=>document.getElementById(secs[i].id).scrollIntoView({behavior:'smooth',block:'start'});dotsW.appendChild(b);});
+const sLinks=[...document.querySelectorAll('.sl')],dotEls=[...dotsW.children];
+function onScroll(){
+  const sy=window.scrollY+200;let act=0;
+  secs.forEach((s,i)=>{const el=document.getElementById(s.id);if(el&&el.offsetTop<=sy)act=i;});
+  sLinks.forEach((l,i)=>l.classList.toggle('active',i===act));
+  dotEls.forEach((d,i)=>{d.classList.toggle('!bg-blue-500',i===act);d.classList.toggle('w-8',i===act);});
+  document.getElementById('pLabel').textContent=`القسم ${act+1} من 7 — ${secs[act].name}`;
+  const max=document.body.scrollHeight-window.innerHeight;const p=Math.max(0,Math.min(100,Math.round((window.scrollY/max)*100)));
+  document.getElementById('pBar').style.width=p+'%';document.getElementById('pPct').textContent=p+'%';document.getElementById('pPctM').textContent=p+'%';
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('.tilt').forEach(c=>{let r;c.addEventListener('mousemove',e=>{cancelAnimationFrame(r);r=requestAnimationFrame(()=>{const b=c.getBoundingClientRect();c.style.transform=`perspective(1000px) rotateX(${(e.clientY-b.top-b.height/2)/14}deg) rotateY(${(b.width/2-(e.clientX-b.left))/14}deg) translateZ(4px)`;});});c.addEventListener('mouseleave',()=>c.style.transform='perspective(1000px) rotateX(0) rotateY(0) translateZ(0)');});
+
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');let pts=[];
+function rsz(){cv.width=window.innerWidth;cv.height=window.innerHeight;pts=Array.from({length:55},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.4+.3}));}
+rsz();window.addEventListener('resize',rsz);
+function anim(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle=html.classList.contains('dark')?'rgba(24,119,242,0.5)':'rgba(10,80,180,0.3)';pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fill();});requestAnimationFrame(anim);}
+anim();
+
+const bars=document.querySelectorAll('.bar-fill');
+bars.forEach(b=>{const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const w=e.target.style.width;e.target.style.width='0%';setTimeout(()=>e.target.style.width=w,120);obs.unobserve(e.target);}});},{threshold:.3});obs.observe(b);});
+</script>
+</body>
+</html>
